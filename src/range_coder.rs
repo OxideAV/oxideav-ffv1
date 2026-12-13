@@ -62,7 +62,7 @@ pub const DEFAULT_ONE_STATE: [u8; 256] = [
 /// state_transition_delta[i]`, taken modulo 256 (the table is `u8`).
 /// The `coder_type == 2` (§3.8.1.6) variant uses this derived table in
 /// place of the default; the `zero_state` half is then re-derived from
-/// it per [`derive_zero_state`].
+/// it per `derive_zero_state`.
 ///
 /// Entry `[0]` of the delta array is unused (Figure 28's loop starts at
 /// `i = 1`); the corresponding `one_state[0]` mirrors the default (zero).
@@ -388,7 +388,7 @@ impl<'a> RangeDecoder<'a> {
 /// no `Open` mode is implemented because every FFV1 range-coded region
 /// (Configuration Record, Slice Header, Slice Content) uses Closed
 /// mode (RFC 9043 §3.8.1.1.1: "the size is supplied by the container
-/// or by [a] previously-decoded length field").
+/// or by \[a\] previously-decoded length field").
 #[derive(Debug)]
 pub struct RangeEncoder {
     /// 17-bit working register: bits 0..=15 are the live `low`, bit 16

@@ -848,7 +848,7 @@ impl PlaneLineEncodeState {
 /// the §3.7.1 *forward* RCT to produce the coded modified-YCbCr Planes,
 /// then walks the §4.7 line-major traversal (`for y { for p { Line(p, y)
 /// } }`) emitting per-Sample `sample_difference` values via either
-/// [`RangePlaneEncoder::encode_row`] (range-coded `coder_type == 1 || 2`)
+/// `RangePlaneEncoder::encode_row` (range-coded `coder_type == 1 || 2`)
 /// or [`encode_line`](crate::encode_line) (Golomb-Rice `coder_type == 0`).
 /// The range-coded path shares a single per-Slice [`RangeEncoder`]
 /// cursor for header + content; the Golomb-Rice path flushes the
@@ -928,7 +928,7 @@ pub fn encode_frame_rgb(
 /// and a live carry) and decoded back bit-exactly with
 /// [`decode_frame_rgb_with_carry`] and the matching read-side carry,
 /// the per-context windows on both sides staying in lockstep across the
-/// Frame boundary exactly as [`encode_frame_range_coder_with_carry`]
+/// Frame boundary exactly as [`encode_frame_range_coder_with_carry`](crate::encode_frame_range_coder_with_carry)
 /// does for YCbCr.
 ///
 /// * `keyframe` — the §4.4 value written on Slice 0 (`br`). `true` emits

@@ -125,7 +125,7 @@ pub fn register(ctx: &mut RuntimeContext) {
 /// deep members), so 8 / 10 / 12 / 14 / 16-bit RGB and 10 / 12 / 14 /
 /// 16-bit RGBA map to those (the registry's plane converters reorder the
 /// decoder's R, G, B (, A) Planes into that order via
-/// [`gbr_plane_order`]); only 8-bit planar RGBA — which has no `Gbrap8`
+/// `gbr_plane_order`); only 8-bit planar RGBA — which has no `Gbrap8`
 /// variant — stays `None`.
 pub fn pixel_format_for(cr: &Ffv1ConfigurationRecord) -> Option<PixelFormat> {
     let bits = cr.bits_per_raw_sample;

@@ -88,7 +88,7 @@ use crate::slice_header::parse_slice_header_from_decoder;
 ///   the §4.9.2 `error_status` Table 16 gate (this round).
 ///
 /// The default values match the historical [`decode_frame`] /
-/// [`decode_frame_rgb`] behaviour every prior round shipped: any §4.9.3
+/// [`decode_frame_rgb`](crate::decode_frame_rgb) behaviour every prior round shipped: any §4.9.3
 /// residue must be zero (otherwise [`Error::SliceCrcMismatch`]) AND no
 /// Slice may declare the §4.9.2 Table 16 `Uncorrectable` (`2`) status
 /// (otherwise [`Error::SliceErrorStatus`]). Use
@@ -520,7 +520,7 @@ impl Ffv1FrameCarry {
 ///   width/height; see §4.2 Parameters).
 /// * `ec` — the `error_correction` flag the Configuration Record
 ///   carries in fields not yet decoded by
-///   [`parse_configuration_record`]. The caller obtains this from a
+///   [`parse_configuration_record`](crate::parse_configuration_record). The caller obtains this from a
 ///   black-box source (the trace, the container metadata, or a
 ///   future ec-only parser).
 ///

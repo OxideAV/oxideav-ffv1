@@ -259,7 +259,7 @@ pub struct ParametersWithQuantTables {
 /// # Parity bytes stay in the range decoder's buffer (de-facto pin)
 ///
 /// §4.3.2 describes the record as `NumBytes - 4` range-coded bytes
-/// followed by the parity word ([`CONFIGURATION_RECORD_CRC_PARITY_LEN`]),
+/// followed by the parity word ([`CONFIGURATION_RECORD_CRC_PARITY_LEN`](crate::CONFIGURATION_RECORD_CRC_PARITY_LEN)),
 /// which reads as "exclude the parity from the range region". The
 /// de-facto reference encoder's flush, however, leaves its FINAL
 /// Parameters symbols (`ec` / `intra`) sensitive to the bytes that

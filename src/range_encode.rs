@@ -125,7 +125,7 @@ impl RangePlaneEncoderState {
 /// Encodes `height` Lines of `width` Samples each, emitting one
 /// signed-Golomb-of-the-arithmetic-coder symbol per Sample into `re`.
 /// Mirrors the per-Plane state lifecycle of
-/// [`RangePlaneReconstructor::reconstruct_plane`]:
+/// `RangePlaneReconstructor::reconstruct_plane`:
 ///
 /// * Border buffers initialised to zero (§3.1).
 /// * One 32-slot state window per §3.5 absolute context, all 128 at

@@ -113,7 +113,7 @@ impl RangePlaneState {
 /// Per-plane pixel reconstruction for the range-coder slice path.
 ///
 /// Decodes `height` Lines of `width` Samples each, sampling
-/// `sample_difference` from `rc` via [`get_sr`], folding the §3.3
+/// `sample_difference` from `rc` via `get_sr`, folding the §3.3
 /// median predictor + §3.5 sign-flip into the per-pixel loop, and
 /// applying the §3.8 modular add-back to recover a row-major Plane.
 ///
@@ -125,8 +125,8 @@ impl RangePlaneState {
 ///   its Quantization Table Set); when multiple Planes share a
 ///   `quant_table_set_index` (RFC 9043 §3.6 / §4.6.6 — the common
 ///   Cb + Cr case on `chroma_planes == true`) the caller must
-///   instead route through [`Self::reconstruct_plane_with_state`]
-///   and share one [`RangePlaneState`] across all Planes that select
+///   instead route through `Self::reconstruct_plane_with_state`
+///   and share one `RangePlaneState` across all Planes that select
 ///   the same slot, per §3.8.1.3 (state is keyframe-initialised,
 ///   evolves thereafter) and §4.6.6 (the slot selects "the
 ///   Quantization Table Set and the initial states").

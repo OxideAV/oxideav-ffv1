@@ -41,7 +41,7 @@
 //! ([`RangePlaneReconstructor::reconstruct_plane`], RFC 9043 §3.7 /
 //! §3.8.1.2 / §4.8): same §3.1 border / §3.3 median / §3.8 modular
 //! add-back, but each Sample's `sample_difference` comes from one
-//! signed [`get_symbol`](crate::symbol)-style range-coder call rather
+//! signed `get_symbol`-style range-coder call rather
 //! than an MSB-first Golomb-Rice VLC. The range-coder slice path
 //! has **no run mode** (§3.8.2.2 is Golomb-Rice-only), uses one
 //! 32-slot state window per §3.5 absolute context (all initialised to
@@ -57,7 +57,7 @@
 //! and returns one [`SliceExtent`] per Slice in forward slice-index
 //! order (slice 0 first). Each extent's `frame[start .. start +
 //! total_len]` is exactly the buffer
-//! [`parse_slice_footer`](crate::parse_slice_footer) consumes — this is
+//! [`parse_slice_footer`] consumes — this is
 //! the byte-range plumbing a multi-slice frame driver needs to feed
 //! the existing per-Slice parsers + reconstructors. The walker reads
 //! only the `u(24)` size field; per-Slice validation (CRC, slice
@@ -154,8 +154,8 @@
 //! `9 <= bits_per_raw_sample <= 15 && !extra_plane`) with the §3.7.2
 //! positive offset on Cb/Cr, then walks the §4.7 line-major traversal
 //! (`for y { for p { Line(p, y) } }`) emitting per-Sample range-coded
-//! `sample_difference` values via [`RangePlaneEncoder::encode_row`]
-//! under a single per-Slice [`RangeEncoder`](crate::RangeEncoder)
+//! `sample_difference` values via `RangePlaneEncoder::encode_row`
+//! under a single per-Slice [`RangeEncoder`]
 //! cursor — header + content share the same cursor on the range-coded
 //! path, mirroring [`decode_frame_rgb`]. Per-Plane state
 //! (`RangePlaneEncoderState` + §3.1 border buffers) is held in a
