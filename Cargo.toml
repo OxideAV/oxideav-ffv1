@@ -14,7 +14,7 @@ keywords = ["multimedia", "video", "ffv1", "lossless", "codec"]
 categories = ["multimedia::encoding", "multimedia::video"]
 
 [dependencies]
-oxideav-core = "0.1"
+oxideav-core = "0.3"
 
 [dev-dependencies]
 # Round 386 (depth-mode bench+profile): Criterion drives the `decode` /
